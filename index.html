@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Clark Outsourcing Office</title><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#0a0a0c">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Clark Office">
+<style>body{margin:0;min-height:100vh;background:#0a0a0c;color:#f3efe9;font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;display:flex;align-items:center;justify-content:center;padding:24px;box-sizing:border-box}
+.c{max-width:380px;text-align:center}img{width:96px;height:96px;border-radius:22px}h1{font-size:22px;margin:16px 0 4px}p{color:#9a97a0;margin:6px 0}
+button,a.b{display:block;width:100%;box-sizing:border-box;margin-top:18px;padding:14px;border:0;border-radius:10px;background:#ff6a1a;color:#0a0a0c;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+.s{display:none;text-align:left;background:#17171b;border:1px solid #2a2a33;border-radius:12px;padding:12px 14px;margin-top:16px;color:#d8d5d0;font-size:14px}.f{margin-top:26px;font-size:12px}.f a{color:#6c6a72}</style></head><body><div class="c">
+<img src="icon-192.png" alt=""><h1>Clark Outsourcing Office</h1><p>Your AI employee office, on your phone.</p>
+<button id="inst" hidden>Install the app</button><a class="b" id="open" href="#">Open the office</a>
+<div class="s" id="ios"><b>On iPhone:</b><br>1. Open this page in <b>Safari</b>.<br>2. Tap the <b>Share</b> button.<br>3. Tap <b>Add to Home Screen</b>, then <b>Add</b>.</div>
+<div class="s" id="and"><b>On Android:</b><br>Tap the browser menu (&#8942;), then <b>Install app</b> or <b>Add to Home screen</b>.</div>
+<p class="f">Sign in with your Clark Outsourcing Google account.<br><a href="#" id="own">Owner access</a></p></div>
+<script>
+var TEAM='https://script.google.com/a/macros/clarkoutsourcing.com/s/AKfycbxvyT68WKrhRVQBn4dcRCAlVX0t4t0e7hxW_F2-ON04Ws8AcZKt5ONxhK8RdwRmDl_lJA/exec',MAIN='https://script.google.com/a/macros/clarkoutsourcing.com/s/AKfycbynmKhHAW47T5SdBGXqtRKL5suM6UtMWAOHuwXADVe_BLY3ewcy1cedxYA4zPizyCsA/exec';
+var standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function dest(){try{return localStorage.getItem('coMode')==='owner'?MAIN:TEAM}catch(e){return TEAM}}
+if(standalone||/[?&]go=1/.test(location.search)){location.replace(dest())}
+var ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua);
+document.getElementById(ios?'ios':'and').style.display='block';
+document.getElementById('open').onclick=function(e){e.preventDefault();location.href=dest()};
+document.getElementById('own').onclick=function(e){e.preventDefault();try{localStorage.setItem('coMode','owner')}catch(x){}alert('Owner mode on for this phone. Install the app now; it will open the full private office.')};
+var dp;addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;var b=document.getElementById('inst');b.hidden=false;b.onclick=function(){dp.prompt()}});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+</script></body></html>
